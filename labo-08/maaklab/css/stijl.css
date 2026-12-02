@@ -1,0 +1,189 @@
+/* stijl.css - labo 8, maaklab (reset.css and fonts.css are linked before this file) */
+
+/* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
+:root {
+  --oppervlak: hsl(210 20% 97%);
+  --inkt: hsl(215 30% 14%);
+  --gedempt: hsl(215 10% 42%);
+  --accent: hsl(215 70% 40%);
+  --accent-donker: hsl(215 70% 30%);
+  --lijn: hsl(210 15% 84%);
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+  --text-xxxl: 2.441rem;
+
+  /* spacing scale, doubling */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  --font-tekst: "Atkinson Hyperlegible", sans-serif;
+
+  --hoek: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+}
+
+/* === base === */
+body {
+  background-color: var(--oppervlak);
+  font-family: var(--font-tekst);
+  color: var(--inkt);
+}
+main {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-l);
+}
+main h2 {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-l);
+  position: relative;
+}
+main h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 0.25rem;
+  background-color: var(--accent);
+  margin-top: var(--space-s);
+}
+.kop {
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--lijn);
+  padding: var(--space-m) var(--space-l);
+  align-items: center;
+}
+.naam {
+  font-size: var(--text-l);
+}
+header ul {
+  display: flex;
+  gap: var(--space-m);
+  list-style: none;
+}
+
+header li a {
+  text-decoration: none;
+  font-size: var(--text-m);
+  color: var(--inkt);
+  position: relative;
+  padding: var(--space-xs) 0;
+  transition: color var(--duur) var(--curve);
+}
+header li a::after {
+  content: "";
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duur) var(--curve);
+}
+header li a:focus-visible {
+  color: var(--accent);
+}
+
+header li a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.kaarten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-l);
+}
+.kaart {
+  background-color: white;
+  border: 1px solid var(--lijn);
+  border-radius: var(--hoek);
+  padding: var(--space-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  transition:
+    transform var(--duur) var(--curve),
+    box-shadow var(--duur) var(--curve);
+}
+.knop {
+  margin-top: auto;
+  background-color: var(--accent);
+  color: var(--oppervlak);
+  text-decoration: none;
+  text-align: center;
+  border-radius: var(--hoek);
+  padding: var(--space-s) var(--space-l);
+  font-weight: bold;
+  transition:
+    background-color var(--duur) var(--curve),
+    transform var(--duur) var(--curve);
+}
+.datum {
+  font-size: var(--text-s);
+  color: var(--accent);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.kaart h3 {
+  font-size: var(--text-l);
+  line-height: 1.3;
+}
+.kaart > p:not(.datum) {
+  color: var(--gedempt);
+}
+
+footer {
+  border-top: 1px solid var(--lijn);
+  padding: var(--space-m);
+}
+
+/* === header: links with an underline that grows from the left (8.3, 8.6) === */
+
+/* === cards: transition on the base state (8.2), lift on hover and focus-within === */
+
+/* === hover only where hovering exists (6.9) === */
+@media (hover: hover) {
+  header li a:hover::after {
+    transform: scaleX(1);
+  }
+  header li a:hover {
+    color: var(--accent);
+  }
+  .kaart:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+  }
+  .knop:hover {
+    background-color: var(--accent-donker);
+  }
+  .knop:focus-visible {
+    background-color: var(--accent-donker);
+  }
+}
+.kaart:focus-within {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+}
+.knop:focus-visible {
+  background-color: var(--accent-donker);
+}
+
+.knop:active {
+  transform: scale(0.97);
+}
+/* === footer === */
+
+/* === reduced motion (8.5) === */

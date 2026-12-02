@@ -1,0 +1,174 @@
+/* stijl.css - labo 8, vertrekbord (reset.css and fonts.css are linked before this file) */
+
+/* === tokens: a dark board === */
+:root {
+  /* kleuren */
+  --oppervlak: hsl(210 30% 10%);
+  --inkt: hsl(45 30% 92%);
+  --gedempt: hsl(210 10% 65%);
+  --accent: hsl(45 95% 55%);
+  --lijn: hsl(210 15% 25%);
+
+  /* tekstgroottes */
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+  --text-xxxl: 2.441rem;
+
+  /* afstanden */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+
+  /* lettertype */
+  --font-tekst: "Atkinson Hyperlegible", sans-serif;
+
+  /* animatie */
+  --duur: 200ms;
+  --curve: ease-out;
+}
+
+body {
+  background-color: var(--oppervlak);
+  color: var(--inkt);
+  font-family: var(--font-tekst);
+  min-height: 100svh;
+  padding: var(--space-l);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.naam {
+  font-size: var(--text-s);
+  color: var(--gedempt);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+header h1 {
+  font-size: var(--text-xxl);
+  font-weight: bold;
+  line-height: 1.1;
+  margin-top: var(--space-s);
+  margin-bottom: var(--space-s);
+}
+.live {
+  font-size: var(--text-s);
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+.live::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 100%;
+  background-color: var(--accent);
+  display: inline-block;
+  margin-right: var(--space-xs);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.vertrekken {
+  display: grid;
+  margin-top: var(--space-l);
+  gap: var(--space-m);
+  padding-bottom: var(--space-m);
+  padding-top: var(--space-m);
+  padding-inline: 0;
+}
+.vertrek {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  gap: var(--space-m);
+  padding-top: var(--space-m);
+  padding-bottom: var(--space-m);
+  border-bottom: 1px solid var(--lijn);
+}
+.tijd {
+  font-size: var(--text-xl);
+  font-weight: bold;
+}
+.naar {
+  font-size: var(--text-l);
+}
+.status {
+  font-size: var(--text-s);
+  color: var(--gedempt);
+}
+.extra {
+  color: var(--accent);
+  font-weight: bold;
+}
+.vertrokken {
+  opacity: 0.45;
+}
+footer {
+  margin-top: var(--space-l);
+  color: var(--gedempt);
+  font-size: var(--text-s);
+}
+.laden::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 3px solid var(--lijn);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin-right: var(--space-xs);
+  animation: spin 1s linear infinite;
+}
+.nieuw {
+  animation: binnenkomen 300ms var(--curve) both;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes binnenkomen {
+  from {
+    transform: translateY(-0.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live::before,
+  .laden::before {
+    animation: none;
+  }
+
+  .nieuw {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* === base: header, list, footer at the bottom (4.7) === */
+
+/* === the live dot: a pseudo-element that pulses (8.4, 8.6) === */
+
+/* === the departures === */
+
+/* === the loading ring and the extra departure (8.4) === */
+
+/* === reduced motion (8.5) === */
